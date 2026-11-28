@@ -1,0 +1,24 @@
+# PR 마다 사이트 점검·훅 시험·키 노출 검사를 돌린다(네트워크·키 필요 없음, 의존성 설치 없음).
+# 지으미(archipipe) test.yml 에서 가져옴. 이 저장소는 정적 사이트라 npm ci·eval·qa 단계는 뺐다.
+name: test
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: 키 노출 검사(PR 변경분)
+        if: github.event_name == 'pull_request'
+        run: node .claude/hooks/secret-guard.mjs --range origin/${{ github.base_ref }}...HEAD
+      - run: npm test
