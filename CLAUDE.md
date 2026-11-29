@@ -18,5 +18,9 @@
 - 시험이 실패하면 코드를 고친다. 시험을 지우거나 기대값을 바꿔 통과시키지 않는다(바꿔야 하면 이유를 PR 에 적는다).
 - 키 파일(`.env*`)·비밀 파일은 읽기 금지(`.claude/settings.json`), 키 출력·키가 든 커밋은 `secret-guard` 훅이 막는다. 배경은 `docs/claude-code-practice.md`.
 
+## 토큰 아끼기
+- 탐색은 `Explore` 서브에이전트(Haiku, `.claude/agents/Explore.md`)에 맡기고 요약만 받는다.
+- 압축(compact) 때는 바뀐 파일·검사 결과·남은 할 일만 남긴다.
+
 ## 실수 기록
 - 같은 실수가 반복되면 여기에 한 줄 규칙으로 추가한다.
