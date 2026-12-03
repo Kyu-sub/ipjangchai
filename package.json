@@ -3,6 +3,6 @@
   "private": true,
   "description": "입장차이 소개·개인정보처리방침 정적 사이트. 의존성 없음(node 내장 시험만).",
   "scripts": {
-    "test": "node --test tests/site.test.mjs tests/verify-on-stop.test.mjs tests/secret-guard.test.mjs"
+    "test": "node --test tests/site.test.mjs tests/verify-on-stop.test.mjs tests/secret-guard.test.mjs tests/claude-config.test.mjs"
   }
 }

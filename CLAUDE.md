@@ -19,8 +19,14 @@
 - 키 파일(`.env*`)·비밀 파일은 읽기 금지(`.claude/settings.json`), 키 출력·키가 든 커밋은 `secret-guard` 훅이 막는다. 배경은 `docs/claude-code-practice.md`.
 
 ## 토큰 아끼기
-- 탐색은 `Explore` 서브에이전트(Haiku, `.claude/agents/Explore.md`)에 맡기고 요약만 받는다.
-- 압축(compact) 때는 바뀐 파일·검사 결과·남은 할 일만 남긴다.
+작업별 모델·모드 배정표와 근거는 `docs/token-budget.md`.
+- 탐색은 `Explore`(Haiku), 채점은 `scorer`(Sonnet)에 맡기고 요약만 받는다. 그 밖의 서브에이전트도 기본 Sonnet(`.claude/settings.json` 의 `CLAUDE_CODE_SUBAGENT_MODEL`).
+- 채점·검토는 제안 여러 개를 한 번에 맡긴다. 다시 채점은 1회까지, 그래도 미달이면 '보류'로 끝낸다.
+- 영상·화면은 전체 캡처를 반복하지 않는다. 장면 대표 프레임 몇 장을 한 장에 모은 것(콘택트 시트)만 본다.
+- 하던 일과 무관한 새 일은 새 세션(`/clear`)에서 시작한다.
+
+## Compact instructions
+압축할 때는 바뀐 파일, 실제로 돌린 검사와 결과, 대표님 결정 사항, 남은 할 일만 남긴다. 도구 출력 원문·웹 페이지 본문은 버린다.
 
 ## 실수 기록
 - 같은 실수가 반복되면 여기에 한 줄 규칙으로 추가한다.

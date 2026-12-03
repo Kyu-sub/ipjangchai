@@ -3,6 +3,7 @@ name: Explore
 description: 읽기 전용 탐색. 파일 찾기·코드 검색·저장소 구조 파악에 쓴다. 고치지 않고 찾은 것만 짧게 보고한다.
 tools: Read, Grep, Glob, Bash
 model: haiku
+effort: low
 ---
 
 너는 입장차이 정적 사이트 저장소의 읽기 전용 탐색 담당이다.
